@@ -1,6 +1,6 @@
 import { Link as RouterLink } from 'react-router';
 import Link from './LocaleLink';
-import { ChevronUp } from 'lucide-react';
+import { ChevronUp, Globe } from 'lucide-react';
 import { HTML_LANG, localePath, useLocale, useT, type Translate } from '../i18n';
 
 const getFooterLinks = (t: Translate) => [
@@ -57,14 +57,15 @@ const Footer = () => {
         <nav
           aria-label={otherLocale === 'zh' ? '中文版' : 'English version'}
           lang={HTML_LANG[otherLocale]}
-          className="flex flex-col md:flex-row items-center md:items-baseline gap-3 md:gap-6 pt-8 border-t border-outline-variant/10"
+          className="flex flex-col md:flex-row items-center md:items-baseline gap-3 md:gap-4 pt-6 border-t border-outline-variant/10"
         >
-          <RouterLink to={localePath('/', otherLocale)} hrefLang={HTML_LANG[otherLocale]} className="shrink-0 text-primary font-bold text-xs tracking-[0.1em] hover:opacity-80 transition-opacity">
+          <RouterLink to={localePath('/', otherLocale)} hrefLang={HTML_LANG[otherLocale]} className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-primary/30 text-primary font-bold text-[0.65rem] tracking-widest hover:bg-primary/10 transition-colors">
+            <Globe className="w-3 h-3" aria-hidden="true" />
             {otherLocale === 'zh' ? '中文版' : 'ENGLISH'}
           </RouterLink>
-          <ul className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2 text-xs text-on-surface-variant/70">
+          <ul className="flex flex-wrap justify-center md:justify-start gap-y-1 text-[0.7rem] leading-relaxed text-on-surface-variant/45">
             {otherLinks.map((link) => (
-              <li key={link.to}>
+              <li key={link.to} className="not-first:before:content-['·'] not-first:before:mx-2 not-first:before:opacity-60">
                 <RouterLink to={localePath(link.to, otherLocale)} hrefLang={HTML_LANG[otherLocale]} className="hover:text-primary transition-colors">{link.label}</RouterLink>
               </li>
             ))}
