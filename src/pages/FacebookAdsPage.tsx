@@ -96,6 +96,7 @@ const FacebookAdsPage = () => {
       "areaServed": { "@type": "Country", "name": "Malaysia" },
       "provider": {
         "@type": "ProfessionalService",
+        "@id": `${SITE_URL}/#organization`,
         "name": "BeamDots Media",
         "url": SITE_URL,
         "address": { "@type": "PostalAddress", "addressLocality": "Petaling Jaya", "addressRegion": "Selangor", "addressCountry": "MY" },

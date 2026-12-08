@@ -34,8 +34,8 @@ export const GuideHeader = ({
       "dateModified": updated,
       "mainEntityOfPage": url,
       "image": `${SITE_URL}/logo.jpg`,
-      "author": { "@type": "Organization", "name": "BeamDots Media", "url": SITE_URL },
-      "publisher": { "@type": "Organization", "name": "BeamDots Media", "logo": { "@type": "ImageObject", "url": `${SITE_URL}/logo.jpg` } },
+      "author": { "@type": "Organization", "@id": `${SITE_URL}/#organization`, "name": "BeamDots Media", "url": SITE_URL },
+      "publisher": { "@type": "Organization", "@id": `${SITE_URL}/#organization`, "name": "BeamDots Media", "logo": { "@type": "ImageObject", "url": `${SITE_URL}/logo.jpg` } },
     },
     ...(faqs.length ? [{
       "@context": "https://schema.org",
